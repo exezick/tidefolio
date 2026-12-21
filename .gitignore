@@ -1,0 +1,24 @@
+# Local secrets and database exports
+.env
+.env.*
+!.env.example
+*.sql
+!prisma/migrations/**/migration.sql
+*.sql.gz
+*.dump
+*.bak
+backups/
+
+# Dependencies, generated files and test reports
+node_modules/
+.next/
+out/
+dist/
+next-env.d.ts
+*.tsbuildinfo
+coverage/
+playwright-report/
+test-results/
+*.log
+.DS_Store
+Thumbs.db

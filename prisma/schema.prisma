@@ -1,0 +1,49 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url = env("DATABASE_URL")
+}
+
+model Position {
+  symbol String @id @db.VarChar(8)
+  quantity Decimal @db.Decimal(38,18)
+  remainingCost Decimal? @db.Decimal(38,18)
+  balanceSnapshot Decimal? @db.Decimal(38,18)
+  balanceAt DateTime?
+  openedAt DateTime?
+  notes String? @db.Text
+  updatedAt DateTime @updatedAt
+}
+
+model MayaQuote {
+  id String @id @default(cuid())
+  symbol String @db.VarChar(8)
+  side String @db.VarChar(4)
+  phpAmount Decimal @db.Decimal(38,18)
+  tokenAmount Decimal @db.Decimal(38,18)
+  fee Decimal @db.Decimal(38,18)
+  observedAt DateTime
+  expiresAt DateTime?
+  createdAt DateTime @default(now())
+  @@index([symbol,side,observedAt])
+}
+
+model MarketQuote {
+  symbol String @id @db.VarChar(8)
+  provider String @db.VarChar(32)
+  pair String @db.VarChar(32)
+  usd Decimal @db.Decimal(38,18)
+  observedAt DateTime
+  updatedAt DateTime @updatedAt
+}
+model Monitor {
+ id String @id @db.VarChar(160)
+ kind String @db.VarChar(20)
+ symbol String @db.VarChar(8)
+ payload String @db.Text
+ created DateTime? @default(now()) @db.DateTime(3)
+ @@index([kind,created],map:"monitor_kind")
+}

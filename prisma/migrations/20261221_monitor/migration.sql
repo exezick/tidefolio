@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS Monitor (
+ id VARCHAR(160) PRIMARY KEY,
+ kind VARCHAR(20) NOT NULL,
+ symbol VARCHAR(8) NOT NULL,
+ payload TEXT NOT NULL,
+ created DATETIME(3) DEFAULT CURRENT_TIMESTAMP(3),
+ INDEX monitor_kind(kind,created)
+);
