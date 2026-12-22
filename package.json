@@ -1,1 +1,54 @@
-{"name":"tidefolio","version":"4.0.0","private":true,"scripts":{"dev":"next dev -p 3002","build":"next build","start":"next start -p 3002","typecheck":"tsc --noEmit","test":"vitest run","worker:start":"tsx src/workers/index.ts","dev:all":"concurrently \"npm:dev\" \"npm:worker:start\""},"dependencies":{"@emotion/react":"^11.14.0","@emotion/styled":"^11.14.0","@mui/icons-material":"^7.3.0","@mui/material":"^7.3.0","@prisma/client":"^6.9.0","@reduxjs/toolkit":"^2.8.0","@types/nodemailer":"^8.0.2","@types/web-push":"^3.6.4","decimal.js":"^10.6.0","dotenv":"^18.0.10","lightweight-charts":"^5.4.0","next":"^15.3.0","nodemailer":"^10.6.10","prisma":"^6.9.0","react":"^19.1.0","react-dom":"^19.1.0","react-hook-form":"^7.57.0","react-redux":"^9.2.0","technicalindicators":"^3.1.0","web-push":"^4.0.0","zod":"^3.25.0"},"devDependencies":{"@playwright/test":"^1.66.1","@types/node":"^22.15.0","@types/react":"^19.1.0","@types/react-dom":"^19.1.0","concurrently":"^9.1.0","prettier":"^3.10.3","tsx":"^4.19.0","typescript":"^5.8.0","vitest":"^3.2.0"}}
+{
+  "name": "tidefolio",
+  "version": "4.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3002",
+    "build": "next build",
+    "start": "next start -p 3002",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "worker:start": "tsx src/workers/index.ts",
+    "dev:all": "concurrently \"npm:dev\" \"npm:worker:start\"",
+    "pm2:start": "node scripts/pm2-start.cjs",
+    "pm2:status": "pm2 status",
+    "pm2:logs": "pm2 logs",
+    "pm2:restart": "pm2 restart ecosystem.config.js --update-env",
+    "pm2:stop": "pm2 stop ecosystem.config.js"
+  },
+  "dependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.0",
+    "@mui/icons-material": "^7.3.0",
+    "@mui/material": "^7.3.0",
+    "@prisma/client": "^6.9.0",
+    "@reduxjs/toolkit": "^2.8.0",
+    "@types/nodemailer": "^8.0.2",
+    "@types/web-push": "^3.6.4",
+    "decimal.js": "^10.6.0",
+    "dotenv": "^18.0.10",
+    "lightweight-charts": "^5.4.0",
+    "next": "^15.3.0",
+    "nodemailer": "^10.6.10",
+    "prisma": "^6.9.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-hook-form": "^7.57.0",
+    "react-redux": "^9.2.0",
+    "technicalindicators": "^3.1.0",
+    "web-push": "^4.0.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "concurrently": "^9.1.0",
+    "pm2": "^7.1.4",
+    "prettier": "^3.10.3",
+    "tsx": "^4.19.0",
+    "typescript": "^5.8.0",
+    "vitest": "^3.2.0"
+  }
+}

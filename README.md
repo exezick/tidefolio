@@ -59,10 +59,10 @@ The commands below work in Windows Git Bash. Run them from the folder containing
 
 ### 1. Download and install dependencies
 
-Clone your repository or download and extract its ZIP. Replace `YOUR-USERNAME` with the repository owner:
+Clone the repository or download and extract its ZIP:
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/tidefolio.git
+git clone https://github.com/exezick/tidefolio.git
 cd tidefolio
 ```
 
@@ -141,25 +141,40 @@ npm run worker:start
 
 Open **http://localhost:3002/dashboard**. Keep MySQL and both processes running. Rebuild after changing application code. Keep development dependencies installed because the worker uses `tsx`.
 
-### Optional: start automatically after Windows sign-in
+### Run automatically with PM2
 
-After database setup and a production build, stop manually started Tidefolio processes and test the included launcher:
+PM2 manages the web server and notification worker as separate processes. After installing dependencies and building the app, stop any manually started Tidefolio processes and run:
 
 ```bash
-node scripts/windows-start.cjs
+npm run pm2:start
+npm run pm2:status
 ```
 
-It waits for MySQL on localhost port **3306**, starts the app on **127.0.0.1:3002** and one worker, and opens the dashboard when ready. It restarts its child processes if they exit. Do not also start a separate worker.
+The launcher starts one **tidefolio-web** and one **tidefolio-worker**, saves the PM2 process list, and opens the dashboard when the database-backed app responds. You can close the terminal and VS Code; PM2 keeps both processes running and restarts them after a crash.
 
-To run it at sign-in, open **Windows Task Scheduler**:
+| Command | Purpose |
+| :--- | :--- |
+| `npm run pm2:status` | Check both processes |
+| `npm run pm2:logs` | View logs; Ctrl+C stops viewing, not the app |
+| `npm run pm2:restart` | Restart after configuration changes |
+| `npm run pm2:stop` | Stop both processes |
+| `npm run pm2:start` | Start again without duplicating running processes |
+
+On PowerShell systems that block npm.ps1, use **npm.cmd** instead of npm. PM2 log files are stored in your user profile's `.pm2` folder. Keep those files private.
+
+### Windows sign-in startup
+
+Create a Windows Task Scheduler task to run PM2 after signing in:
 
 1. Choose **Create Task**, name it **Tidefolio**, and select **Run only when user is logged on**.
 2. Add an **At log on** trigger for your account.
-3. Add a **Start a program** action. Set Program to the full path returned by `node -p "process.execPath"`. Set Arguments to the quoted absolute path of `scripts/windows-start.cjs`. Set **Start in** to the project folder.
-4. In Settings, select **Do not start a new instance** and disable the execution time limit for continuous monitoring.
-5. Configure MySQL to start with Windows, then run the task to verify it.
+3. Add a **Start a program** action. Set Program to `powershell.exe`. Set Arguments to `-NoProfile -NonInteractive -WindowStyle Hidden -Command "& 'FULL-PATH-TO-NODE.EXE' 'FULL-PROJECT-PATH\scripts\pm2-start.cjs'; exit $LASTEXITCODE"`. Replace both paths; find Node with `node -p "process.execPath"`. Set **Start in** to the project folder.
+4. Choose **Do not start a new instance**, and allow the task to run on battery if desired.
+5. Configure MySQL to start automatically, then run the task to verify it.
 
-Cloning this repository does not create the task or install a MySQL service. The launcher assumes the default local ports above. Monitoring stops while the PC is off or asleep. To disable automatic operation, end and disable the task.
+Replace an existing Tidefolio startup action rather than creating a second launcher. Do not run the legacy `scripts/windows-start.cjs` alongside PM2. Cloning the repository does not install this task or a MySQL service. Use the same Windows account for PM2 commands and the scheduled task.
+
+This starts after **Windows sign-in**, not while the PC is powered off or asleep. To disable automatic operation, disable the task and run `npm run pm2:stop`. For app updates, stop the PM2 apps, run `npm run build`, then `npm run pm2:start`. [PM2 startup documentation](https://pm2.keymetrics.io/docs/usage/startup/) explains persistence and platform differences.
 
 ## Daily use
 
