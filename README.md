@@ -167,8 +167,8 @@ On PowerShell systems that block npm.ps1, use **npm.cmd** instead of npm. PM2 lo
 Create a Windows Task Scheduler task to run PM2 after signing in:
 
 1. Choose **Create Task**, name it **Tidefolio**, and select **Run only when user is logged on**.
-2. Add an **At log on** trigger for your account.
-3. Add a **Start a program** action. Set Program to `powershell.exe`. Set Arguments to `-NoProfile -NonInteractive -WindowStyle Hidden -Command "& 'FULL-PATH-TO-NODE.EXE' 'FULL-PROJECT-PATH\scripts\pm2-start.cjs'; exit $LASTEXITCODE"`. Replace both paths; find Node with `node -p "process.execPath"`. Set **Start in** to the project folder.
+2. Add only an **At log on** trigger for your account. Remove old timed triggers and leave **Repeat task every** disabled. PM2 keeps the processes running after the launcher exits; a recurring task would unnecessarily reopen the launcher and dashboard.
+3. Add a **Start a program** action. Set Program to `C:\Windows\System32\wscript.exe`. Set Arguments to `//B //NoLogo "FULL-PROJECT-PATH\scripts\windows-start-hidden.vbs" "FULL-PATH-TO-NODE.EXE"`. Replace both paths; find Node with `node -p "process.execPath"`. Set **Start in** to the project folder. This wrapper starts Node without a PowerShell or command-prompt window.
 4. Choose **Do not start a new instance**, and allow the task to run on battery if desired.
 5. Configure MySQL to start automatically, then run the task to verify it.
 

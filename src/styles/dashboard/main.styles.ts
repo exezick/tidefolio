@@ -7,6 +7,18 @@ export const Shell = styled("div")`
   --muted: #a1b1c6;
   --mint: #63efcb;
   --rail: 68px;
+  .notice-tabs {
+    margin-top: 16px;
+    border-bottom: 1px solid var(--line);
+    .MuiTab-root { color: var(--muted); text-transform: none; font-weight: 600; min-height: 56px; padding: 12px 18px; }
+    .Mui-selected { color: var(--mint); background: #4ff1c40a; }
+    .MuiTabs-indicator { background: var(--mint); height: 3px; border-radius: 3px 3px 0 0; }
+  }
+  .notice-intro { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 16px 0; }
+  .notice-intro p { margin: 0; color: var(--muted); }
+  .notice-empty { padding: 40px 16px; text-align: center; color: var(--muted); }
+  .notice-empty svg { color: var(--mint); font-size: 32px; }
+  .notice-empty h3 { color: var(--text); }
   &.light {
     --bg: #eff5f8;
     --panel: white;

@@ -5,7 +5,7 @@ import Link from "next/link";
 import D from "decimal.js";
 import Close from "@mui/icons-material/CloseRounded";
 import { EntryDialog } from "@/styles/dashboard/dialog.styles";
-import { ThemeProvider, createTheme, Select, MenuItem } from "@mui/material";
+import { ThemeProvider, createTheme, Select, MenuItem, Tabs, Tab } from "@mui/material";
 import Home from "@mui/icons-material/GridViewRounded";
 import Wallet from "@mui/icons-material/LayersOutlined";
 import Market from "@mui/icons-material/SignalCellularAlt";
@@ -757,19 +757,24 @@ export default function Dashboard({ page = "dashboard", detail = "" }) {
       </small>
     </section>
   );
+  const [noticeTab, setNoticeTab] = useState(0);
+  const visibleRules = log.rules.filter((x: any) => !detail || x.symbol === coin);
+  const visibleAlerts = log.alerts.filter((x: any) => !detail || x.symbol === coin);
   const notices = (
     <section>
       <div className="row">
-        <h2>Notifications</h2>
-        <button onClick={() => post({ action: "read" })}>Mark all read</button>
+        <h2>Notification center</h2>
+        {noticeTab === 0 && <button disabled={!visibleAlerts.some((x: any) => !x.read)} onClick={() => post({ action: "read" })}>Mark all read</button>}
       </div>
-      <p>
-        Trend alerts check all enabled coins for buy reviews. Sell reviews apply
-        only to holdings. Browser alerts require the worker to stay running.
-      </p>
-      <PushButton />
-      {log.rules
-        .filter((x: any) => !detail || x.symbol === coin)
+      <Tabs value={noticeTab} onChange={(_, value) => setNoticeTab(value)} aria-label="Notification views" className="notice-tabs" variant="scrollable" scrollButtons="auto">
+        <Tab id="notification-feed-tab" aria-controls="notification-feed-panel" icon={<Bell fontSize="small"/>} iconPosition="start" label={"Notification Feed (" + visibleAlerts.length + ")"}/>
+        <Tab id="alert-rules-tab" aria-controls="alert-rules-panel" icon={<Settings fontSize="small"/>} iconPosition="start" label={"Alert Rules (" + visibleRules.length + ")"}/>
+      </Tabs>
+      <div role="tabpanel" id="alert-rules-panel" aria-labelledby="alert-rules-tab" hidden={noticeTab !== 1}>
+      <p>Manage the price thresholds and trend conditions you want to monitor. Pause a rule to stop its alerts, or remove it.</p>
+      <p><small>Trend alerts check enabled coins for buy reviews. Sell reviews apply only to holdings.</small></p>
+      {!visibleRules.length && <div className="notice-empty">No alert rules yet. Choose Create alert to start monitoring a coin.</div>}
+      {visibleRules
         .map((x: any) => (
           <article className="row" key={x.id}>
             <Link href={"/markets/" + x.symbol}>
@@ -785,10 +790,11 @@ export default function Dashboard({ page = "dashboard", detail = "" }) {
             </div>
           </article>
         ))}
-      <h3>Recent signals</h3>
-      {!log.alerts.length && <p>No signals recorded yet.</p>}
-      {log.alerts
-        .filter((x: any) => !detail || x.symbol === coin)
+      </div>
+      <div role="tabpanel" id="notification-feed-panel" aria-labelledby="notification-feed-tab" hidden={noticeTab !== 0}>
+      <div className="notice-intro"><p>Your triggered price alerts and market reviews, newest first.</p><PushButton /></div>
+      {!visibleAlerts.length && <div className="notice-empty"><Bell/><h3>You're all caught up</h3><p>When an alert condition is met, its update will appear here. Manage what you follow in Alert Rules.</p></div>}
+      {visibleAlerts
         .slice(0, alerts ? 100 : 5)
         .map((x: any) => (
           <article key={x.id}>
@@ -858,6 +864,7 @@ export default function Dashboard({ page = "dashboard", detail = "" }) {
               })()}
           </article>
         ))}
+      </div>
     </section>
   );
   const trades = (
